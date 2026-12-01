@@ -43,13 +43,24 @@ try {
     [
       "jax-glen-kernan",
       "Maletas at Glen Kernan",
-      "Dave",
+      "Eduardo",
       "Glen Kernan area (private field)",
-      "2026-11-28T13:00:00Z", // Sat Nov 28, 2026, 8:00 AM ET
+      "2026-12-05T13:00:00Z", // Sat Dec 5, 2026, 8:00 AM ET
       "America/New_York",
       20,
       "Free / pay what you can (set by the hosts)",
     ],
+  );
+  // Preview DBs already have this row (insert is on-conflict-do-nothing).
+  // Roll only this week's kickoff and host display; leave title, cap, fee,
+  // and the official-sheet flag untouched.
+  await pool.query(
+    `update games
+        set starts_at = $2,
+            host_name = $3
+      where id = $1
+        and (starts_at is distinct from $2 or host_name is distinct from $3)`,
+    ["jax-glen-kernan", "2026-12-05T13:00:00Z", "Eduardo"],
   );
 
   // "Name <email>" or bare emails, comma or semicolon separated.
