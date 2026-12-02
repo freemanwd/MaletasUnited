@@ -1,6 +1,76 @@
-import type { PlayState } from "../types";
+import { formatGameWhen } from "../format";
+import type { Game, PlayState, Post } from "../types";
 import { STORAGE_KEY } from "./repository";
 import { createSeedState } from "./seed";
+
+/**
+ * Listing and schedule fields live in seed and change when a weekly game
+ * rolls to a new date. Devices that already have maletas-play-v3 saved
+ * must pick these up, or the hydrated page (and the weather request that
+ * uses nextDate) stay stuck on the previous kick-off.
+ *
+ * Player activity on this device — roster, approvals, requests — is kept.
+ */
+function mergeGameFromSeed(stored: Game, fromSeed?: Game): Game {
+  if (!fromSeed) return stored;
+  const merged: Game = {
+    ...stored,
+    title: fromSeed.title,
+    hostId: fromSeed.hostId,
+    hostName: fromSeed.hostName,
+    field: fromSeed.field,
+    fieldPrivate: fromSeed.fieldPrivate,
+    hideAddressUntilApproved: fromSeed.hideAddressUntilApproved,
+    city: fromSeed.city,
+    country: fromSeed.country,
+    zip: fromSeed.zip,
+    format: fromSeed.format,
+    weekday: fromSeed.weekday,
+    kickoff: fromSeed.kickoff,
+    timezone: fromSeed.timezone,
+    nextDate: fromSeed.nextDate,
+    repeat: fromSeed.repeat,
+    spots: fromSeed.spots,
+    fee: fromSeed.fee,
+    feeCadence: fromSeed.feeCadence,
+    feeLabel: fromSeed.feeLabel,
+    feeAmount: fromSeed.feeAmount,
+    feePaidToHost: fromSeed.feePaidToHost,
+    visibility: fromSeed.visibility,
+    hostTerms: fromSeed.hostTerms,
+    hostWaiver: fromSeed.hostWaiver,
+    durationMinutes: fromSeed.durationMinutes ?? stored.durationMinutes,
+    lat: fromSeed.lat ?? stored.lat,
+    lon: fromSeed.lon ?? stored.lon,
+    sheetId: fromSeed.sheetId ?? stored.sheetId,
+    sheetGid: fromSeed.sheetGid ?? stored.sheetGid,
+    sheetSignupLabel: fromSeed.sheetSignupLabel ?? stored.sheetSignupLabel,
+  };
+  merged.when = formatGameWhen({
+    weekday: merged.weekday,
+    kickoff: merged.kickoff,
+    repeat: merged.repeat,
+    nextDate: merged.nextDate,
+  });
+  return merged;
+}
+
+function mergePostFromSeed(stored: Post, fromSeed?: Post): Post {
+  const base: Post = {
+    ...stored,
+    imageDataUrl: stored.imageDataUrl ?? "",
+    comments: stored.comments ?? [],
+    workout: stored.workout,
+  };
+  if (!fromSeed?.sample) return base;
+  return {
+    ...base,
+    text: fromSeed.text,
+    who: fromSeed.who,
+    role: fromSeed.role,
+    city: fromSeed.city,
+  };
+}
 
 export function loadState(): PlayState {
   const seed = createSeedState();
@@ -14,25 +84,19 @@ export function loadState(): PlayState {
       ...seed,
       ...parsed,
       version: 3,
-      games: (parsed.games?.length ? parsed.games : seed.games).map((game) => {
-        const fromSeed = seed.games.find((row) => row.id === game.id);
-        return {
-          ...game,
-          lat: game.lat ?? fromSeed?.lat,
-          lon: game.lon ?? fromSeed?.lon,
-          durationMinutes: game.durationMinutes ?? fromSeed?.durationMinutes,
-          sheetId: game.sheetId ?? fromSeed?.sheetId,
-          sheetGid: game.sheetGid ?? fromSeed?.sheetGid,
-          sheetSignupLabel: game.sheetSignupLabel ?? fromSeed?.sheetSignupLabel,
-        };
-      }),
+      games: (parsed.games?.length ? parsed.games : seed.games).map((game) =>
+        mergeGameFromSeed(
+          game,
+          seed.games.find((row) => row.id === game.id),
+        ),
+      ),
       posts: parsed.posts?.length
-        ? parsed.posts.map((post) => ({
-            ...post,
-            imageDataUrl: post.imageDataUrl ?? "",
-            comments: post.comments ?? [],
-            workout: post.workout,
-          }))
+        ? parsed.posts.map((post) =>
+            mergePostFromSeed(
+              post,
+              seed.posts.find((row) => row.id === post.id),
+            ),
+          )
         : seed.posts,
       vendors: parsed.vendors?.length ? parsed.vendors : seed.vendors,
       hosts: parsed.hosts?.length ? parsed.hosts : seed.hosts,
