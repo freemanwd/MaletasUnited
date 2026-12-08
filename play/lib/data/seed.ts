@@ -223,7 +223,7 @@ const games: Game[] = [
     id: "jax-glen-kernan",
     title: `Maletas at Glen Kernan (sample ${TIER.name} group)`,
     hostId: "host-dave",
-    hostName: "Eduardo",
+    hostName: "Freeman",
     field: "Private field · Glen Kernan area",
     fieldPrivate:
       "Exact street address is shared after the host approves you. (Sample — not a real street.)",
@@ -241,7 +241,7 @@ const games: Game[] = [
     weekday: "Sat",
     kickoff: "08:00",
     repeat: "Weekly",
-    nextDate: "2026-12-05",
+    nextDate: "2026-12-12",
     spots: 20,
     fee: "Free",
     feeCadence: "donation",
@@ -249,9 +249,9 @@ const games: Game[] = [
     feeAmount: "Pay what you can",
     visibility: "vip",
     hostTerms:
-      `Private regular for the Glen Kernan Maletas group. ${TIER.name} members may request a spot. This Saturday, Dec 5, 2026, kick-off is 8:00 AM ET. Eduardo is hosting this week (Dave is away). No guests for now. The host decides who plays. Address stays hidden until you are approved. Fees, if any, are between host and player.`,
+      `Private regular for the Glen Kernan Maletas group. ${TIER.name} members may request a spot. This Saturday, Dec 12, 2026, kick-off is 8:00 AM ET. Freeman is hosting this week. No guests for now. The host decides who plays. Address stays hidden until you are approved. Fees, if any, are between host and player.`,
     hostWaiver:
-      "I know this is a private pickup on a private field. I play at my own risk. Eduardo is the host this week, not Maletas. Maletas is only a matchmaker and is not organizing this game.",
+      "I know this is a private pickup on a private field. I play at my own risk. Freeman is the host this week, not Maletas. Maletas is only a matchmaker and is not organizing this game.",
     inviteCode: "GLENKERNAN",
     roster: ["Dave", "Sample Player River", "Sample Player Cam"],
     rosterIds: ["player-dave", "player-a", "player-b"],
@@ -519,7 +519,7 @@ const posts: Post[] = [
     who: "Dave",
     role: "Host",
     city: "Jacksonville",
-    text: `Glen Kernan this Saturday, Dec 5, kick-off 8:00 AM ET. Eduardo is hosting; Dave is away. No guests for now. ${TIER.name} or a host voucher gets you a request. The host will share the field after approving you. (Sample post.)`,
+    text: `Glen Kernan this Saturday, Dec 12, kick-off 8:00 AM ET. Freeman is hosting. No guests for now. ${TIER.name} or a host voucher gets you a request. The host will share the field after approving you. (Sample post.)`,
     imageDataUrl: PITCH_PHOTO,
     likes: 18,
     liked: false,
