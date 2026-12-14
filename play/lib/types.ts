@@ -9,7 +9,8 @@ export type ClerkRole = (typeof CLERK_ROLES)[number];
 
 export type Repeat = "One-off" | "Weekly" | "Every 2 weeks";
 export type Format = "5v5" | "7v7" | "11v11";
-export type Weekday = "Mon" | "Tue" | "Wed" | "Thu" | "Fri" | "Sat";
+/** "Sun" only for the one-off seed listing when a GK game moves to Sunday; users still cannot create Sunday games (formatWhen). */
+export type Weekday = "Sun" | "Mon" | "Tue" | "Wed" | "Thu" | "Fri" | "Sat";
 export type Position =
   | "Utility"
   | "Goalkeeper"

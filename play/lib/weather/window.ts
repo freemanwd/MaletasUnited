@@ -2,6 +2,7 @@ import type { Game, Weekday } from "../types";
 import { GAME_TZ } from "../format";
 
 const WEEKDAY_INDEX: Record<Weekday, number> = {
+  Sun: 0,
   Mon: 1,
   Tue: 2,
   Wed: 3,
